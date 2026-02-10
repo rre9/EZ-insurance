@@ -1,3 +1,11 @@
+/** EZ insurance brand colors */
+export const BRAND = {
+  gray: "#575757",
+  blue: "#32ACE2",
+  blueHover: "#2a96c7",
+  blueLight: "#E8F6FC",
+} as const;
+
 export const KPI_DATA = [
   {
     id: 'total-volume',

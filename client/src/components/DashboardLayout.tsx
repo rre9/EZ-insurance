@@ -67,11 +67,9 @@ export default function DashboardLayout({
   return (
     <div className={cn("min-h-screen bg-gray-50", className)}>
       <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
-      
-      
-      <div 
+
+      <div
         className={cn(
-          "transition-all duration-300 ease-in-out",
           "flex flex-col min-h-screen",
           isOpen && !isMobile ? "md:ml-80" : "md:ml-0"
         )}

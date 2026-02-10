@@ -1,5 +1,5 @@
 import React from 'react';
-import { DollarSign, Terminal, Smartphone, MessageSquare } from "lucide-react";
+import { RefreshCw, Download, Filter, List } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Type definitions
@@ -17,35 +17,35 @@ export interface QuickActionsProps {
   onActionClick?: (actionId: string) => void;
 }
 
-// Action configuration
+// Action configuration – CRM Activity
 const ACTIONS: ActionButton[] = [
   {
-    id: "settlement",
-    label: "Request Settlement",
-    icon: DollarSign,
-    bgColor: "bg-green-500",
-    description: "Request payment settlement",
+    id: "refresh",
+    label: "Refresh Data",
+    icon: RefreshCw,
+    bgColor: "bg-indigo-600",
+    description: "Reload activity from CRM API",
   },
   {
-    id: "terminal",
-    label: "Request Terminal",
-    icon: Terminal,
+    id: "export",
+    label: "Export Logs",
+    icon: Download,
+    bgColor: "bg-green-600",
+    description: "Export activity logs (CSV/JSON)",
+  },
+  {
+    id: "filter",
+    label: "Filter by User",
+    icon: Filter,
+    bgColor: "bg-blue-600",
+    description: "Filter activity by user",
+  },
+  {
+    id: "full-log",
+    label: "View Full Log",
+    icon: List,
     bgColor: "bg-purple-600",
-    description: "Request new payment terminal",
-  },
-  {
-    id: "softpos",
-    label: "Request SoftPOS",
-    icon: Smartphone,
-    bgColor: "bg-blue-500",
-    description: "Request SoftPOS solution",
-  },
-  {
-    id: "custom",
-    label: "Custom Request",
-    icon: MessageSquare,
-    bgColor: "bg-yellow-500",
-    description: "Submit custom request",
+    description: "Open full activity log",
   },
 ] as const;
 
@@ -71,7 +71,7 @@ export default function QuickActions({
           Quick Actions
         </h2>
         <p className="text-sm text-gray-600 mt-1">
-          Common merchant operations and requests
+          CRM activity and log actions
         </p>
       </header>
 
@@ -85,7 +85,7 @@ export default function QuickActions({
               "flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-lg border border-gray-200",
               "transition-all duration-200 min-h-[60px] sm:min-h-[70px]",
               "bg-white hover:bg-gray-50 hover:shadow-md hover:scale-[1.02]",
-              "focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2",
+              "focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2",
               "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100",
               action.disabled && "cursor-not-allowed"
             )}

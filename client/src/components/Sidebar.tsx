@@ -1,24 +1,23 @@
-import { Menu, X, ChevronDown, HelpCircle, Bell, BarChart3, CreditCard, ArrowLeftRight, Monitor, Ticket, TrendingUp, User, MapPin, Bell as BellIcon } from "lucide-react";
+import { Menu, X, ChevronDown, HelpCircle, Bell, Activity, FileText, TrendingUp, User, Settings, Bell as BellIcon } from "lucide-react";
 import clsx from "clsx";
-import { useState } from "react";
+import { useLocation, Link } from "wouter";
+import { BRAND } from "@/lib/constants";
 
 interface NavItem {
   id: string;
   label: string;
+  path: string;
   icon: React.ComponentType<{ className?: string }>;
   badge?: number;
 }
 
 const navItems: NavItem[] = [
-  { id: "dashboard", label: "Dashboard", icon: BarChart3 },
-  { id: "settlements", label: "Settlements", icon: CreditCard },
-  { id: "transactions", label: "Transactions", icon: ArrowLeftRight },
-  { id: "terminal", label: "Terminal Management", icon: Monitor },
-  { id: "support", label: "Support Tickets", icon: Ticket },
-  { id: "reports", label: "Reports", icon: TrendingUp },
-  { id: "profile", label: "Profile Management", icon: User },
-  { id: "location", label: "Location", icon: MapPin },
-  { id: "notifications", label: "Notifications", icon: BellIcon, badge: 8 },
+  { id: "activity", label: "Activity Logs", path: "/", icon: Activity },
+  { id: "reports", label: "Reports", path: "/reports", icon: FileText },
+  { id: "analytics", label: "Analytics", path: "/analytics", icon: TrendingUp },
+  { id: "profile", label: "Profile", path: "/profile", icon: User },
+  { id: "settings", label: "Settings", path: "/settings", icon: Settings },
+  { id: "notifications", label: "Notifications", path: "/notifications", icon: BellIcon, badge: 8 },
 ];
 
 export default function Sidebar({
@@ -28,20 +27,20 @@ export default function Sidebar({
   isOpen: boolean;
   setIsOpen: (v: boolean) => void;
 }) {
-  const [activeItem, setActiveItem] = useState("dashboard");
+  const [location] = useLocation();
 
-  const handleItemClick = (itemId: string) => {
-    setActiveItem(itemId);
+  const handleNavClick = () => {
+    setIsOpen(false);
   };
   return (
     <>
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md"
-          aria-label="Open sidebar"
+          className="fixed top-4 left-4 z-50 p-2.5 bg-white rounded-lg shadow-md border border-gray-200 hover:bg-gray-50"
+          aria-label="Open menu"
         >
-          <Menu size={24} />
+          <Menu size={22} />
         </button>
       )}
 
@@ -60,13 +59,10 @@ export default function Sidebar({
         >
           <X size={20} className="text-gray-900" />
         </button>
-        <div className="p-6 pb-4">
-          <div className="flex items-center gap-3">
-            <img 
-              src="/assets/images/nami-logo.jpg" 
-              alt="Nami Logo" 
-              className="w-40 h-18 object-contain"
-            />
+        <div className="p-6 pb-4 border-b border-gray-100">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-lg tracking-tight" style={{ color: BRAND.gray }}>EZ</span>
+            <span className="font-bold text-lg tracking-tight" style={{ color: BRAND.blue }}>insurance</span>
           </div>
         </div>
 
@@ -82,14 +78,14 @@ export default function Sidebar({
             </div>
 
             {/* Help */}
-            <button className="p-2.5 rounded-lg bg-gray-100 text-gray-900 hover:bg-purple-100 hover:text-purple-700 transition-colors">
+            <button className="p-2.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
               <HelpCircle size={16} />
             </button>
 
             {/* Notifications */}
-            <button className="relative p-2.5 rounded-lg bg-gray-100 text-gray-900 hover:bg-purple-100 hover:text-purple-700 transition-colors">
+            <button className="relative p-2.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">
               <Bell size={16} />
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-purple-500 rounded-full" />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full" style={{ backgroundColor: BRAND.blue }} />
             </button>
           </div>
         </div>
@@ -100,16 +96,18 @@ export default function Sidebar({
           <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 rounded-lg">
             <span className="text-lg">🏢</span>
             <div className="flex-1">
-              <div className="text-sm text-gray-500">Company</div>
-              <div className="text-gray-900 font-medium">TechCorp Ltd.</div>
+              <div className="text-sm text-gray-500">Organization</div>
+              <div className="font-medium">
+                <span style={{ color: BRAND.gray }}>EZ</span> <span style={{ color: BRAND.blue }}>insurance</span>
+              </div>
             </div>
             <ChevronDown size={14} className="text-gray-500" />
           </div>
         </div>
 
-        {/* Merchant Overview Section للجوال فقط */}
+        {/* CRM Activity filters (mobile) */}
         <div className="px-6 py-3 border-b border-gray-200 sm:hidden">
-          <h3 className="text-lg font-bold text-gray-900 mb-4">Merchant Overview</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-4">CRM Activity</h3>
           
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 rounded-lg">
@@ -124,8 +122,8 @@ export default function Sidebar({
             <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-100 rounded-lg">
               <span className="text-lg">🔽</span>
               <div className="flex-1">
-                <div className="text-sm text-gray-500">Branch Filter</div>
-                <div className="text-gray-900 font-medium">All Branches</div>
+                <div className="text-sm text-gray-500">Event Type</div>
+                <div className="text-gray-900 font-medium">All Events</div>
               </div>
               <ChevronDown size={14} className="text-gray-500" />
             </div>
@@ -133,49 +131,62 @@ export default function Sidebar({
         </div>
 
         {/* عناصر التنقل */}
-        <nav className="flex-1 px-6 py-2 overflow-y-auto">
+        <nav className="flex-1 px-6 py-2 overflow-y-auto" aria-label="Main navigation">
           <div className="space-y-2">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleItemClick(item.id)}
-                className={clsx(
-                  "w-full flex items-center justify-between px-5 py-4 rounded-lg transition-all duration-200 group",
-                  "active:bg-purple-600 active:text-white active:scale-95",
-                  "touch-manipulation",
-                  activeItem === item.id
-                    ? "bg-purple-600 text-white hover:bg-purple-700"
-                    : "text-gray-900 hover:bg-purple-600 hover:text-white"
-                )}
-              >
-                <div className="flex items-center gap-4 flex-1">
-                  <item.icon className={clsx(
-                    "w-6 h-6 transition-colors",
-                    activeItem === item.id ? "text-white" : "text-gray-900 group-hover:text-white group-active:text-white"
-                  )} />
-                  <span className="font-medium text-base whitespace-nowrap">
-                    {item.label}
-                  </span>
-                </div>
-                {item.badge && (
-                  <span className="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center min-w-[20px]">
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            ))}
+            {navItems.map((item) => {
+              const isActive = location === item.path;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.path}
+                  onClick={handleNavClick}
+                  className={clsx(
+                    "w-full flex items-center justify-between px-5 py-3.5 rounded-lg transition-all duration-200 group",
+                    "active:scale-[0.98] touch-manipulation",
+                    "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-200",
+                    isActive ? "text-white" : "text-gray-700 hover:bg-gray-50"
+                  )}
+                  style={isActive ? { backgroundColor: BRAND.blue } : undefined}
+                  onMouseEnter={isActive ? (e) => { e.currentTarget.style.backgroundColor = BRAND.blueHover; } : undefined}
+                  onMouseLeave={isActive ? (e) => { e.currentTarget.style.backgroundColor = BRAND.blue; } : undefined}
+                >
+                  <div className="flex items-center gap-4 flex-1 min-w-0">
+                    <item.icon
+                      className={clsx(
+                        "w-5 h-5 transition-colors shrink-0",
+                        isActive ? "text-white" : "text-gray-500 group-hover:text-gray-700"
+                      )}
+                    />
+                    <span className="font-medium text-base whitespace-nowrap truncate">
+                      {item.label}
+                    </span>
+                  </div>
+                  {item.badge != null && (
+                    <span
+                      className={clsx(
+                        "text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center min-w-[20px] shrink-0",
+                        isActive ? "bg-white/30 text-white" : "text-white"
+                      )}
+                      style={isActive ? undefined : { backgroundColor: BRAND.blue }}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </nav>
 
         {/* الملف الشخصي */}
         <div className="p-6 pt-4 border-t border-gray-200">
-          <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 cursor-pointer">
+          <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors">
             <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
               HA
             </div>
             <div className="flex-1 text-left">
               <div className="text-sm font-semibold text-gray-900">Hashem Alhadad</div>
-              <div className="text-xs text-gray-500">Merchant Admin</div>
+              <div className="text-xs text-gray-500">CRM Admin</div>
             </div>
           </div>
           <button className="w-full mt-3 flex items-center gap-2 px-4 py-2 text-sm text-gray-600 hover:text-gray-900 transition-colors">
