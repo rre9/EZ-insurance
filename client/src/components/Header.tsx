@@ -3,11 +3,20 @@ import { ChevronDown, HelpCircle, Bell } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND } from "@/lib/constants";
 
+const DEFAULT_TITLE = "CRM Activity & Logs";
+const DEFAULT_DESCRIPTION = "Monitor and audit system events from your CRM";
+
 export interface HeaderProps {
+  title?: string;
+  description?: string;
   className?: string;
 }
 
-export default function Header({ className }: HeaderProps): React.JSX.Element {
+export default function Header({
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  className,
+}: HeaderProps): React.JSX.Element {
   return (
     <header
       className={cn(
@@ -15,13 +24,13 @@ export default function Header({ className }: HeaderProps): React.JSX.Element {
         className
       )}
     >
-      <div className="px-3 sm:px-6 py-3 sm:py-4 md:pl-16 flex items-center justify-between">
+      <div className="pl-16 pr-3 sm:pr-6 py-3 sm:py-4 flex items-center justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">
-            CRM Activity &amp; Logs
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">
+            {title}
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Monitor and audit system events from your CRM
+            {description}
           </p>
         </div>
 

@@ -15,26 +15,31 @@ export interface PlaceholderPageProps {
   description?: string;
   iconKey?: keyof typeof iconMap;
   className?: string;
+  /** When true, only the main placeholder content is shown (no duplicate header). Use with parent Header. */
+  hideHeader?: boolean;
 }
 
 export default function PlaceholderPage({
-  title,
+  title: _title,
   description = "هذه الواجهة توضيحية فقط ولم يتم ربطها بالبيانات أو الخدمات بعد.",
   iconKey = "reports",
   className,
+  hideHeader = false,
 }: PlaceholderPageProps): React.JSX.Element {
   const Icon = iconMap[iconKey];
 
   return (
     <div className={cn("flex-1 flex flex-col min-h-0", className)}>
-      <header className="relative bg-white border-b border-gray-200 shadow-sm px-3 sm:px-6 py-4 shrink-0">
-        <div className="pl-12 sm:pl-0 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">{title}</h1>
-          {description && (
-            <p className="text-sm text-gray-500 mt-1">{description}</p>
-          )}
-        </div>
-      </header>
+      {!hideHeader && (
+        <header className="relative bg-white border-b border-gray-200 shadow-sm px-3 sm:px-6 py-4 md:pl-16 shrink-0">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 tracking-tight">{_title}</h1>
+            {description && (
+              <p className="text-sm text-gray-500 mt-1">{description}</p>
+            )}
+          </div>
+        </header>
+      )}
       <main className="flex-1 overflow-auto">
         <div className="flex flex-col items-center justify-center min-h-[60vh] px-3 sm:px-6 py-12 text-center">
           <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center mb-4">

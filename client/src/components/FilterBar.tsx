@@ -58,7 +58,7 @@ export default function FilterBar({
     <div
       className={cn(
         "sticky top-0 z-20 bg-white border-b border-gray-200 shadow-sm",
-        "px-3 py-3 sm:px-6 sm:py-4",
+        "pl-16 pr-3 py-3 sm:px-6 sm:py-4",
         "flex flex-wrap items-center gap-2 sm:gap-4",
         className
       )}
